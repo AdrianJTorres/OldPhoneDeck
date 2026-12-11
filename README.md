@@ -107,6 +107,15 @@ Settings live in `~/.oldphonedeck/`: `token` (the access code), `launcher.json` 
 - Anyone with the link on your Wi-Fi can open apps on your Mac, so **treat the URL like a password** and **never port-forward it to the internet**.
 - Delete `~/.oldphonedeck/token` to issue a new one.
 
+## Already installed? If the iPhone won't connect
+
+If you use the **managed macOS installation**, OldPhoneDeck starts when you log in to your Mac. Make sure the Mac is awake and logged in, and both devices are on the same Wi-Fi. Open the saved Home Screen icon again. Don't start a second copy from Terminal.
+
+- **Check whether the service started.** On the Mac, run `launchctl print gui/$(id -u)/local.phonedeck`. This is a read-only check. If the job is missing or isn't running, follow the startup diagnostics in the runbook below.
+- **Check whether the Mac's IP changed.** Compare the Wi-Fi IP shown in macOS Network settings with the address in the saved HTTPS link. If they differ, the managed service can refuse to start because its certificate is tied to the previous address. Follow the runbook rather than switching to HTTP or resetting the certificate, token, or configuration.
+
+See [Diagnose and recover](docs/M5.1-STARTUP.md#diagnose-and-recover) for the existing recovery procedure.
+
 ## Troubleshooting
 
 | Problem | Fix |
